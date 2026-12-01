@@ -36,4 +36,5 @@ Runs every machine on all pairs of numbers from 0 to 20 and checks the answers.
 Turing machines, tape manipulation, state transitions, computational complexity.
 
 ## Credits
-Built for the TOC Automata Hackathon (PS07), with help from Claude (AI).
+Built for the TOC Automata Hackathon (PS07).
+

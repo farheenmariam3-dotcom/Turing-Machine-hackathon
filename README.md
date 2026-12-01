@@ -2,6 +2,8 @@
 
 An interactive simulator of Turing Machines that perform binary **addition, subtraction, multiplication and integer division**, with live tape animation, state diagrams, transition tables and a complexity comparison.
 
+**Live demo:** [farheenmariam3-dotcom.github.io/Turing-Machine-hackathon](https://farheenmariam3-dotcom.github.io/Turing-Machine-hackathon/)
+
 ## Features
 - 5 Turing Machines: counting addition, ripple-carry addition, subtraction, multiplication, division
 - Live tape with moving read/write head and current state

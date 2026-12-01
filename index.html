@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing Arithmetic Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="ps">PS07</div>
+      <div>
+        <h1>Turing Machine-Based Binary Arithmetic Processor</h1>
+        <p class="team">TOC Automata Hackathon 2026</p>
+      </div>
+    </div>
+    <p class="sub">Five working Turing Machines that add, subtract, multiply and divide binary numbers using only read, write and move. Pick an operation, enter two numbers, and watch the tape.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap card console">
+    <h2><span class="n">01</span>The machine</h2>
+    <div class="inrow">
+      <div class="fld"><label for="ina">a (binary)</label><input id="ina" inputmode="numeric" autocomplete="off" spellcheck="false" value="1011"><small id="da"></small></div>
+      <div class="opsym" id="opsym">+</div>
+      <div class="fld"><label for="inb">b (binary)</label><input id="inb" inputmode="numeric" autocomplete="off" spellcheck="false" value="110"><small id="db"></small></div>
+      <div style="padding-bottom:22px;display:flex;gap:8px;flex-wrap:wrap">
+        <button id="rnd" type="button">Random</button>
+        <button id="load" type="button">Load tape</button>
+      </div>
+    </div>
+    <p class="blurb" id="blurb"></p>
+
+    <div class="tapebox" id="tapebox" aria-label="Turing machine tape">
+      <div class="strip" id="strip"></div>
+      <div class="head"><div class="tri"></div><div class="st" id="hstate">q0</div></div>
+    </div>
+    <div class="legend" id="legend"></div>
+
+    <div class="ctrl">
+      <button id="bk" type="button" title="Step back (←)">◂ Back</button>
+      <button id="st" type="button" title="Step (→)">Step ▸</button>
+      <button id="run" type="button" class="pri" title="Run / pause (space)">Run</button>
+      <button id="fin" type="button" title="Jump to the end">Finish</button>
+      <button id="rst" type="button" title="Reset (R)">Reset</button>
+      <label class="speed" for="spd">Speed <input id="spd" type="range" min="1" max="10" value="4"> <span id="spdv" class="mono"></span></label>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="sSteps">0</b><span>steps</span></div>
+      <div class="stat"><b id="sCells">0</b><span>tape cells used</span></div>
+      <div class="stat"><b id="sStates">0</b><span>states in machine</span></div>
+      <div class="stat"><b id="sVis">0</b><span>states visited</span></div>
+    </div>
+
+    <div class="now" aria-live="polite"><span class="d" id="nowD">Ready</span><span class="e" id="nowE">Press Step or Run to start.</span></div>
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid2" id="g2">
+    <div class="card">
+      <h2><span class="n">02</span><span id="dTitle">State diagram</span></h2>
+      <p class="note" id="dNote"></p>
+      <div id="dBody"></div>
+    </div>
+    <div class="card">
+      <h2><span class="n">03</span>Transition table <button type="button" id="copy">Copy as Markdown</button></h2>
+      <p class="note">Each cell: write, move, next state. B = blank. The green cell is the rule being used right now.</p>
+      <div class="tblwrap" id="tblwrap"><table id="tbl"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lab">
+  <div class="wrap">
+    <h2><span class="n">04</span><span id="labTitle">Complexity lab</span></h2>
+    <p class="sub">Steps each machine needs when both inputs are n ones (e.g. n = 4 means 1111 and 1111). The scale is logarithmic: each gridline is 10 times more steps.</p>
+    <div class="labgrid">
+      <div>
+        <div class="chips" id="chips"></div>
+        <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Steps versus input size for each machine"></svg></div>
+      </div>
+      <div>
+        <div class="scroll"><table class="labtbl" id="labtbl"></table></div>
+        <p class="note" id="labNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2><span class="n">05</span>How the machines work</h2>
+    <div class="how">
+      <div><h3>The machine</h3><p>A tape of cells, a head over one cell, and a state. Each step it reads the cell, writes a symbol, moves one cell left or right, and switches state. Nothing else.</p></div>
+      <div><h3>Counting addition</h3><p>Take 1 from b and give 1 to a until b is 0. Easy to design, but the loop runs b times, so steps grow with the value of b.</p></div>
+      <div><h3>Ripple-carry addition</h3><p>Adds one column at a time with a carry, like on paper. Finished columns are marked X (0) or Y (1). Steps grow with the number of bits, not the value.</p></div>
+      <div><h3>Multiply and divide</h3><p>Written as small programs of +1, −1 and "is it zero?", then compiled into Turing Machine states automatically. Multiplication is repeated addition; division is repeated subtraction.</p></div>
+    </div>
+    <details style="margin-top:18px">
+      <summary>Execution log (last 300 steps)</summary>
+      <div class="log mono" id="log"></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">Keyboard: <kbd>Space</kbd> run/pause · <kbd>→</kbd> step · <kbd>←</kbd> back · <kbd>R</kbd> reset. Every machine is checked against ordinary arithmetic when it halts.</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
